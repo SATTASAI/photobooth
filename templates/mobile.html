@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Booth</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='mobile.css') }}">
+{% if page == 'payment' %}<script src="{{ url_for('static', filename='payment.js') }}" defer></script>{% endif %}
+</head>
+<body><main>
+<header><span class="mark" aria-hidden="true">◈</span><span>PHOTO BOOTH</span></header>
+{% if page in ('register','payment','ticket') %}
+<ol class="steps" aria-label="ขั้นตอนการรับคีย์">
+<li{% if page == 'register' %} aria-current="step"{% endif %}>กรอกข้อมูล</li>
+<li{% if page == 'payment' %} aria-current="step"{% endif %}>ชำระเงิน</li>
+<li{% if page == 'ticket' %} aria-current="step"{% endif %}>รับคีย์</li>
+</ol>
+{% endif %}
+{% if page == 'register' %}
+<h1>ลงทะเบียนถ่ายรูป</h1>
+<p class="intro">ถ่าย 1 รอบ <strong>{{ price }} บาท</strong> เลือกรับภาพพิมพ์ ไฟล์ดาวน์โหลด หรือทั้งสองแบบได้หลังถ่าย</p>
+<form method="post">
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<label for="name">ชื่อ</label>
+<input id="name" name="name" autocomplete="name" maxlength="100" value="{{ name|default('') }}" required>
+<label for="phone">เบอร์โทร</label>
+<input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" value="{{ phone|default('') }}" required>
+<button>ไปชำระเงิน <span aria-hidden="true">→</span></button>
+<p class="note">ระบบจะลบชื่อ เบอร์โทร และภาพเมื่อครบ 30 วันนับจากวันลงทะเบียน</p>
+</form>
+{% elif page == 'payment' %}
+<h1>ชำระเงินสด</h1>
+<p class="intro">แสดงรหัสรายการนี้ที่จุดบริการ แล้วชำระ <strong>{{ price }} บาท</strong></p>
+<div class="receipt">
+  <span>รหัสรายการ</span>
+  <strong>{{ receipt }}</strong>
+</div>
+<p class="waiting" role="status"><span aria-hidden="true"></span>รอเจ้าหน้าที่ยืนยันการรับเงิน</p>
+<p class="note">เปิดหน้านี้ไว้ QR คีย์จะแสดงอัตโนมัติเมื่อเจ้าหน้าที่ยืนยัน</p>
+<a class="button secondary" href="">ตรวจสถานะ</a>
+{% elif page == 'ticket' %}
+<h1>สแกนคีย์ที่ตู้ถ่าย</h1>
+<p class="intro">ชำระแล้ว ยื่น QR ให้เว็บแคมที่ตู้เพื่อเริ่มถ่าย 1 รอบ</p>
+<img class="qr" src="data:image/png;base64,{{ qr }}" alt="QR คีย์สำหรับถ่ายภาพ">
+{% if demo_key %}<label for="demo">คีย์สำหรับโหมดทดสอบ</label><input id="demo" value="{{ demo_key }}" readonly>{% endif %}
+{% elif page == 'used' %}
+<h1>เริ่มรอบถ่ายแล้ว</h1>
+<p class="intro">ทำตามขั้นตอนต่อที่หน้าตู้ถ่าย</p>
+{% elif page == 'photo' %}
+<h1>ภาพถ่ายของคุณ</h1>
+<img class="photo" src="{{ url_for('download_image', token=token) }}" alt="ภาพจากตู้ถ่ายรูป">
+<a class="button" href="{{ url_for('download_image', token=token, save=1) }}">ดาวน์โหลดภาพ</a>
+{% else %}
+<h1>ไม่พบรายการ</h1>
+<p class="intro">ลิงก์อาจหมดอายุหรือคีย์ไม่ถูกต้อง</p>
+{% endif %}
+</main></body></html>

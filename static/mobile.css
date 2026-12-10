@@ -1,0 +1,26 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font-family: "IBM Plex Sans Thai", "Leelawadee UI", Tahoma, sans-serif; background: #10101b; color: #faf7ff }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at top, #39295e, transparent 68%) }
+main { width: min(100%, 490px); border: 1px solid #50436f; background: #181526; border-radius: 26px; padding: clamp(19px, 6vw, 38px); box-shadow: 0 24px 80px #08060c99 }
+header { display: flex; align-items: center; gap: 13px; letter-spacing: .2em; font-size: .79rem; font-weight: 700; color: #e0ceff }
+.mark { border-radius: 13px; padding: 7px 11px; background: #382754; font-size: 1.3rem }
+.steps { counter-reset: step; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 0; margin: 24px 0; color: #c5b8db; font-size: .75rem }
+.steps li { counter-increment: step; border-bottom: 2px solid #4b405f; text-align: center; padding: 0 0 8px }
+.steps li[aria-current] { color: #f5eaff; border-color: #d6baff; font-weight: 700 }
+h1 { margin: 18px 0 6px; font-size: clamp(1.75rem, 7vw, 2.4rem); line-height: 1.2 }
+p { color: #cac0d9; line-height: 1.6 }
+strong { color: #fff1f9 }
+label { display: block; margin-top: 15px; margin-bottom: 6px; font-weight: 600 }
+input { background: #100f1b; color: #fff; border: 1px solid #625679; border-radius: 11px; width: 100%; min-height: 48px; padding: 11px 14px; font: inherit }
+input:focus-visible, .button:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px }
+button, .button { display: block; width: 100%; text-align: center; text-decoration: none; background: #dfc7ff; color: #29183f; border: 0; border-radius: 13px; padding: 14px; font: inherit; font-weight: 700; margin-top: 19px; cursor: pointer }
+.secondary { color: #f4e9ff; background: #403259 }
+.note { font-size: .82rem; margin: 15px 0 0 }
+.error { color: #ffbac6 }
+.receipt { border: 1px solid #6e5b92; background: #28203e; padding: 21px 12px; border-radius: 16px; text-align: center; display: grid; gap: 7px }
+.receipt span { color: #d4c8e8 }
+.receipt strong { font-family: ui-monospace, monospace; font-size: clamp(1.7rem, 7vw, 2.4rem); letter-spacing: .12em }
+.waiting { display: flex; align-items: center; gap: 9px; color: #f2d7b3 }
+.waiting span { width: 9px; height: 9px; border-radius: 50%; background: #f4b965; flex: none }
+.qr, .photo { display: block; max-width: 100%; max-height: 56vh; margin: 19px auto; border-radius: 13px }
+.qr { width: min(100%, 290px); image-rendering: pixelated }

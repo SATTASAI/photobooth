@@ -1,0 +1,29 @@
+services:
+  booth:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/drive-auth
+    secrets: [drive-auth]
+    volumes:
+      - booth-data:/data
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      BOOTH_DOMAIN: ${BOOTH_DOMAIN:?Set BOOTH_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+secrets:
+  drive-auth:
+    file: ./drive-auth.json
+volumes:
+  booth-data:
+  caddy-data:
+  caddy-config:

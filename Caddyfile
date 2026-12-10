@@ -1,0 +1,3 @@
+{$BOOTH_DOMAIN} {
+    reverse_proxy booth:8080
+}

@@ -1,0 +1,5 @@
+Pillow>=11.2,<14
+qrcode[pil]>=8,<9
+requests>=2.32.4,<3
+opencv-python>=4.10,<5
+pywin32>=308; sys_platform == "win32"
